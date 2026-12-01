@@ -1,13 +1,44 @@
+// ========= ID ========= //
+// Moodet Bypass Reserve Gallery Limit
+// @camtu
+// ====================== //
+
 (() => {
   const url = $request.url || "";
-  const path = url.replace(/^https?:\/\/[^/]+/, "").split("?")[0];
-  const raw = ($request.body || "").replace(/\s+/g, " ");
-  // Đổi nhẹ chữ để Cloudflare không tự động che (REDACTED)
-  const safeRaw = raw.replace(/key/gi, "k_y").replace(/token/gi, "t_k");
-  const payload = encodeURIComponent((path + " => " + safeRaw).slice(0, 900));
 
-  $httpClient.get(
-    { url: "https://camtu-photobooth.nlctu9305.workers.dev/moodet-req/dump/" + payload },
-    () => $done({})
-  );
+  if (/\/reserveGalleryImagePost(\?|$)/i.test(url)) {
+    let clientPostId = "temp_" + Date.now();
+    try {
+      const req = JSON.parse($request.body || "{}");
+      if (req && req.data && req.data.clientPostId) {
+        clientPostId = req.data.clientPostId;
+      }
+    } catch (e) {}
+
+    return $done({
+      response: {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "no-store"
+        },
+        body: JSON.stringify({
+          result: {
+            ok: true,
+            allowed: true,
+            reserved: true,
+            success: true,
+            tier: "premium",
+            clientPostId: clientPostId,
+            reservationId: "res_" + clientPostId,
+            galleryDailyLimit: 999,
+            galleryUsed: 0,
+            galleryRemaining: 999
+          }
+        })
+      }
+    });
+  }
+
+  $done({});
 })();
