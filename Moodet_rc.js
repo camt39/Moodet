@@ -1,28 +1,46 @@
 // ========= ID ========= //
-// Moodet Firebase Remote Config 
+// Moodet Remote Config (No Ads + Clean)
 // @camtu
 // ====================== //
-(() => {
-  const raw = $response.body || "";
-  let info = "";
 
+(() => {
+  let obj;
   try {
-    const obj = JSON.parse(raw);
-    if (obj && obj.entries && typeof obj.entries === "object") {
-      const pairs = Object.keys(obj.entries).map(k => {
-        const v = String(obj.entries[k]).replace(/\s+/g, " ").slice(0, 40);
-        return k + "=" + v;
-      });
-      info = encodeURIComponent(pairs.join(" | ").slice(0, 1200));
-    } else {
-      info = "raw_" + encodeURIComponent(raw.slice(0, 500));
-    }
+    obj = JSON.parse($response.body || "{}");
   } catch (e) {
-    info = "err_" + encodeURIComponent(String(e));
+    return $done({});
   }
 
-  $httpClient.get(
-    { url: "https://camtu-photobooth.nlctu9305.workers.dev/moodet-rc/dump/" + info },
-    () => $done({})
-  );
+  if (obj && obj.entries && typeof obj.entries === "object") {
+    const e = obj.entries;
+
+    // 1. Tắt toàn bộ quảng cáo, thẻ promo và popup nhắc cập nhật
+    const disableJsonKeys = [
+      "feed_native_ads",
+      "feed_promo_cards",
+      "app_icon_ads",
+      "gallery_rewarded_ad_config",
+      "streak_rewarded_ad_config",
+      "theme_rewarded_ad_config",
+      "video_long_rewarded_ad_config",
+      "soft_update_prompt",
+      "whats_new_release"
+    ];
+
+    for (const k of disableJsonKeys) {
+      if (e[k]) {
+        try {
+          const parsed = JSON.parse(e[k]);
+          parsed.enabled = false;
+          e[k] = JSON.stringify(parsed);
+        } catch (_) {}
+      }
+    }
+
+    // 2. Mở cờ xem người xem bài (gốc đang khóa ở mốc năm 2100)
+    e.post_viewers_enabled = "true";
+    e.post_viewers_since_ms = "0";
+  }
+
+  $done({ body: JSON.stringify(obj) });
 })();
