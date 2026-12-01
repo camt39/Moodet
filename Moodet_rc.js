@@ -1,5 +1,5 @@
 // ========= ID ========= //
-// Moodet Firebase Remote Config (Unlock 15s Video)
+// Moodet Firebase Remote Config 
 // @camtu
 // ====================== //
 (() => {
@@ -13,16 +13,16 @@
         const v = String(obj.entries[k]).replace(/\s+/g, " ").slice(0, 40);
         return k + "=" + v;
       });
-      info = "keys=" + encodeURIComponent(pairs.join(" | ").slice(0, 1400));
+      info = encodeURIComponent(pairs.join(" | ").slice(0, 1200));
     } else {
-      info = "raw=" + encodeURIComponent(raw.slice(0, 500));
+      info = "raw_" + encodeURIComponent(raw.slice(0, 500));
     }
   } catch (e) {
-    info = "err=" + encodeURIComponent(String(e));
+    info = "err_" + encodeURIComponent(String(e));
   }
 
   $httpClient.get(
-    { url: "https://camtu-photobooth.nlctu9305.workers.dev/moodet-rc?" + info },
+    { url: "https://camtu-photobooth.nlctu9305.workers.dev/moodet-rc/dump/" + info },
     () => $done({})
   );
 })();
