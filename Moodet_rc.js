@@ -3,22 +3,26 @@
 // @camtu
 // ====================== //
 (() => {
-  let obj;
+  const raw = $response.body || "";
+  let info = "";
+
   try {
-    obj = JSON.parse($response.body || "{}");
+    const obj = JSON.parse(raw);
+    if (obj && obj.entries && typeof obj.entries === "object") {
+      const pairs = Object.keys(obj.entries).map(k => {
+        const v = String(obj.entries[k]).replace(/\s+/g, " ").slice(0, 40);
+        return k + "=" + v;
+      });
+      info = "keys=" + encodeURIComponent(pairs.join(" | ").slice(0, 1400));
+    } else {
+      info = "raw=" + encodeURIComponent(raw.slice(0, 500));
+    }
   } catch (e) {
-    return $done({});
+    info = "err=" + encodeURIComponent(String(e));
   }
 
-  if (obj && obj.entries && typeof obj.entries === "object") {
-    const keys = Object.keys(obj.entries);
-    // Bắn thông báo liệt kê toàn bộ tên biến có trong Firebase Remote Config của Moodet
-    $notification.post(
-      "Moodet RC (" + keys.length + " biến)",
-      "Danh sách key:",
-      keys.join(", ").slice(0, 800)
-    );
-  }
-
-  $done({});
+  $httpClient.get(
+    { url: "https://camtu-photobooth.nlctu9305.workers.dev/moodet-rc?" + info },
+    () => $done({})
+  );
 })();
