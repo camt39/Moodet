@@ -42,7 +42,7 @@
 
   // 3. Kích hoạt Premium trên /v1/subscribers/...
   const PAST = "2005-03-09T10:10:14Z";
-  const FAR_FUTURE = "9999-01-09T10:10:14Z";
+  const FAR_FUTURE = "9999-03-09T10:10:14Z";
 
   function makeSub(displayName) {
     return {
