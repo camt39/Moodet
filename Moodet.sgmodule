@@ -8,6 +8,9 @@
 ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/moodet-a8d3c\/ header-del if-none-match
 ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/moodet-a8d3c\/ header-del If-None-Match
 
+[Rule]
+AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
 [Script]
 moodet_unlock = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/v1\/(product_entitlement_mapping|subscribers\/RP917Yr2QPSMUprpcZmgcS8vPF03(\/offerings)?)(\?.*)?$, script-path=https://raw.githubusercontent.com/camt39/Moodet/main/Moodet_camtu.js, requires-body=true, max-size=-1, timeout=60
 moodet_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/moodet-a8d3c\/.+, script-path=https://raw.githubusercontent.com/camt39/Moodet/main/Moodet_rc.js, requires-body=true, max-size=-1, timeout=60
