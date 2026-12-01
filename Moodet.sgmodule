@@ -4,6 +4,7 @@
 
 [Rule]
 AND,((DOMAIN,us-central1-moodet-a8d3c.cloudfunctions.net),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,moodet-media.thanhphongai2707.workers.dev),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Header Rewrite]
 ^https?:\/\/api\.revenuecat\.com\/v1\/subscribers\/RP917Yr2QPSMUprpcZmgcS8vPF03 header-del x-revenuecat-etag
@@ -14,4 +15,4 @@ moodet_unlock = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/v1\
 moodet_cf = type=http-response, pattern=^https:\/\/us-central1-moodet-a8d3c\.cloudfunctions\.net\/.+, script-path=https://raw.githubusercontent.com/camt39/Moodet/main/Moodet_cf.js, requires-body=true, max-size=-1, timeout=15
 
 [MITM]
-hostname = %APPEND%, api.revenuecat.com, us-central1-moodet-a8d3c.cloudfunctions.net
+hostname = %APPEND%, api.revenuecat.com, us-central1-moodet-a8d3c.cloudfunctions.net, moodet-media.thanhphongai2707.workers.dev
