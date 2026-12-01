@@ -15,7 +15,6 @@
     const r = obj.result;
 
     if ("tier" in r || "videoMaxDurationMs" in r) {
-      if ("tier" in r) r.tier = "premium";
       if ("videoMaxDurationMs" in r) r.videoMaxDurationMs = 15000;
       if ("videoDailyLimit" in r) r.videoDailyLimit = 999;
       if ("videoRemaining" in r) r.videoRemaining = 999;
