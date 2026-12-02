@@ -11,7 +11,7 @@ AND,((DOMAIN,moodet-media.thanhphongai2707.workers.dev),(PROTOCOL,UDP),(DEST-POR
 ^https?:\/\/api\.revenuecat\.com\/v1\/subscribers\/RP917Yr2QPSMUprpcZmgcS8vPF03 header-del X-RevenueCat-ETag
 
 [Script]
-moodet_unlock = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/v1\/(product_entitlement_mapping|subscribers\/RP917Yr2QPSMUprpcZmgcS8vPF03(\/offerings)?)(\?.*)?$, script-path=https://raw.githubusercontent.com/camt39/Moodet/main/Moodet_camtu.js, requires-body=true, max-size=-1, timeout=60
+#moodet_unlock = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/v1\/(product_entitlement_mapping|subscribers\/RP917Yr2QPSMUprpcZmgcS8vPF03(\/offerings)?)(\?.*)?$, script-path=https://raw.githubusercontent.com/camt39/Moodet/main/Moodet_camtu.js, requires-body=true, max-size=-1, timeout=60
 moodet_cf = type=http-response, pattern=^https:\/\/us-central1-moodet-a8d3c\.cloudfunctions\.net\/.+, script-path=https://raw.githubusercontent.com/camt39/Moodet/main/Moodet_cf.js, requires-body=true, max-size=-1, timeout=15
 
 [MITM]
